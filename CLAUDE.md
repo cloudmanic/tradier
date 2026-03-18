@@ -64,8 +64,8 @@ Version is injected at build time via `-ldflags "-X github.com/cloudmanic/tradie
 ## CI/CD
 
 - **PRs:** `.github/workflows/test.yml` runs `go test ./...` on every PR to main
-- **Releases:** `.github/workflows/release.yml` on push to main: runs tests, auto-increments semver (patch), builds cross-platform binaries, creates GitHub release with tag
-- **Homebrew:** `Formula/tradier.rb` points to latest release binaries. Install via `brew tap cloudmanic/tradier https://github.com/cloudmanic/tradier`
+- **Releases:** `.github/workflows/release.yml` on push to main: runs tests, auto-increments semver (patch), builds cross-platform binaries, creates GitHub release with tag, and auto-updates the Homebrew formula version
+- **Homebrew:** `Formula/tradier.rb` points to latest release binaries. Install via `brew tap cloudmanic/tradier https://github.com/cloudmanic/tradier`. The formula version is automatically updated by the release workflow so `brew upgrade tradier` works correctly.
 
 ## Config File
 
