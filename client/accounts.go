@@ -55,11 +55,15 @@ func (c *Client) GetOrder(accountID string, orderID string, includeTags string) 
 }
 
 // GetOrders retrieves all orders for a given account with optional pagination.
-func (c *Client) GetOrders(accountID, page, limit, includeTags string) ([]byte, error) {
+// Pass filter "all" to include orders of all statuses (filled, expired, canceled, etc.)
+// instead of only current/pending orders. When using filter "all", use page and limit
+// to paginate through the potentially large result set.
+func (c *Client) GetOrders(accountID, page, limit, includeTags, filter string) ([]byte, error) {
 	params := map[string]string{
 		"page":        page,
 		"limit":       limit,
 		"includeTags": includeTags,
+		"filter":      filter,
 	}
 	path := fmt.Sprintf("/v1/accounts/%s/orders", accountID)
 	return c.doGet(path, params)
