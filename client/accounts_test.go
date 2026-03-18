@@ -141,7 +141,41 @@ func TestGetOrders(t *testing.T) {
 	defer server.Close()
 	c := testClient(server)
 
-	result, err := c.GetOrders("VA000001", "", "", "")
+	result, err := c.GetOrders("VA000001", "", "", "", "")
+	if err != nil {
+		t.Fatalf("GetOrders() error: %v", err)
+	}
+	if string(result) != body {
+		t.Errorf("GetOrders() = %s, want %s", result, body)
+	}
+}
+
+// TestGetOrdersFilterAll verifies the GetOrders method passes filter, page, and limit query params.
+func TestGetOrdersFilterAll(t *testing.T) {
+	body := `{"orders":{"order":[{"id":1,"status":"filled"},{"id":2,"status":"expired"}]}}`
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != "GET" {
+			t.Errorf("method = %s, want GET", r.Method)
+		}
+		if r.URL.Path != "/v1/accounts/VA000001/orders" {
+			t.Errorf("path = %s, want /v1/accounts/VA000001/orders", r.URL.Path)
+		}
+		if r.URL.Query().Get("filter") != "all" {
+			t.Errorf("filter = %s, want all", r.URL.Query().Get("filter"))
+		}
+		if r.URL.Query().Get("page") != "2" {
+			t.Errorf("page = %s, want 2", r.URL.Query().Get("page"))
+		}
+		if r.URL.Query().Get("limit") != "50" {
+			t.Errorf("limit = %s, want 50", r.URL.Query().Get("limit"))
+		}
+		w.WriteHeader(200)
+		w.Write([]byte(body))
+	}))
+	defer server.Close()
+	c := testClient(server)
+
+	result, err := c.GetOrders("VA000001", "2", "50", "", "all")
 	if err != nil {
 		t.Fatalf("GetOrders() error: %v", err)
 	}

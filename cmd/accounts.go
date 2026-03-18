@@ -145,6 +145,20 @@ var orderCmd = &cobra.Command{
 var ordersCmd = &cobra.Command{
 	Use:   "orders",
 	Short: "Get all orders for an account",
+	Long: `Get orders for an account. By default only current/pending orders are returned.
+
+Use --filter all to retrieve all historical orders (filled, expired, canceled, etc.).
+When retrieving all orders, use --page and --limit to paginate through the results.
+
+Examples:
+  # Current/pending orders
+  tradier accounts orders
+
+  # All historical orders (first page, 50 per page)
+  tradier accounts orders --filter all --limit 50
+
+  # Page through historical orders
+  tradier accounts orders --filter all --limit 50 --page 2`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		c, cfg, err := loadClientFromConfig()
 		if err != nil {
@@ -157,7 +171,8 @@ var ordersCmd = &cobra.Command{
 		page, _ := cmd.Flags().GetString("page")
 		limit, _ := cmd.Flags().GetString("limit")
 		includeTags, _ := cmd.Flags().GetString("include-tags")
-		data, err := c.GetOrders(accountID, page, limit, includeTags)
+		filter, _ := cmd.Flags().GetString("filter")
+		data, err := c.GetOrders(accountID, page, limit, includeTags, filter)
 		if err != nil {
 			return err
 		}
@@ -335,6 +350,7 @@ func init() {
 	ordersCmd.Flags().String("page", "", "Page number for pagination")
 	ordersCmd.Flags().String("limit", "", "Number of orders to return")
 	ordersCmd.Flags().String("include-tags", "", "Include user-defined tags: true/false")
+	ordersCmd.Flags().String("filter", "", "Filter orders: 'all' to include filled, expired, and canceled orders")
 
 	// Position group specific flags
 	createPositionGroupCmd.Flags().String("label", "", "Position group label (required)")
