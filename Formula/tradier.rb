@@ -5,11 +5,12 @@
 
 # Homebrew formula for the Tradier CLI. Downloads pre-built binaries
 # from GitHub releases for the current platform and architecture.
+# The version is automatically updated by the release workflow.
 class Tradier < Formula
   desc "CLI tool for the Tradier brokerage API"
   homepage "https://github.com/cloudmanic/tradier"
   license "MIT"
-  version "latest"
+  version "0.1.6"
 
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/cloudmanic/tradier/releases/latest/download/tradier-darwin-arm64"
