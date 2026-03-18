@@ -10,7 +10,7 @@ class Tradier < Formula
   desc "CLI tool for the Tradier brokerage API"
   homepage "https://github.com/cloudmanic/tradier"
   license "MIT"
-  version "0.1.6"
+  version "0.1.7"
 
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/cloudmanic/tradier/releases/latest/download/tradier-darwin-arm64"
